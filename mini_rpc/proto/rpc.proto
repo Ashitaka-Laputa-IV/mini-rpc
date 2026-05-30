@@ -1,0 +1,18 @@
+syntax = "proto3";
+
+package mini_rpc;
+
+message RpcRequest {
+  string request_id = 1;
+  string service_name = 2;
+  string method_name = 3;
+  map<string, bytes> args = 4;
+  map<string, bytes> kwargs = 5;
+}
+
+message RpcResponse {
+  string request_id = 1;
+  int32 code = 2;
+  string message = 3;
+  bytes data = 4;
+}
